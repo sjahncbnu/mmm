@@ -4,15 +4,12 @@ import { useLang } from "./LanguageContext";
 import { ChevronLeft, ChevronRight, Home, Globe } from "lucide-react";
 
 const moduleRoutes = [
-  "/module/1",
   "/module/2",
   "/module/3",
-  "/module/4",
-  "/module/5",
-  "/module/6",
 ];
 
-const moduleKeys = ["m1Title", "m2Title", "m3Title", "m4Title", "m5Title", "m6Title"];
+const moduleKeys = ["m2Title", "m3Title"];
+const moduleNumbers = [2, 3];
 
 export function Layout() {
   const { lang, setLang, t } = useLang();
@@ -55,7 +52,7 @@ export function Layout() {
                 }`}
                 title={t(moduleKeys[i])}
               >
-                {i + 1}
+                {moduleNumbers[i]}
               </button>
             ))}
           </div>
@@ -92,9 +89,9 @@ export function Layout() {
             <span className="text-sm">{currentModule > 0 ? t("prev") : t("backToHome")}</span>
           </button>
           <span className="text-xs text-muted-foreground">
-            {t("module")} {currentModule + 1}/6
+            {t("module")} {moduleNumbers[currentModule] ?? ""} · {currentModule + 1}/{moduleRoutes.length}
           </span>
-          {currentModule < 5 ? (
+          {currentModule < moduleRoutes.length - 1 ? (
             <button
               onClick={() => navigate(moduleRoutes[currentModule + 1])}
               className="flex items-center gap-1 px-3 py-1.5 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity"

@@ -3,22 +3,14 @@ import { useNavigate } from "react-router";
 import { useLang } from "../components/LanguageContext";
 import { motion } from "motion/react";
 import {
-  Brain,
   Magnet,
   Network,
-  Layers,
-  Snowflake,
-  Trophy,
   ArrowRight,
 } from "lucide-react";
 
 const modules = [
-  { key: "m1Title", icon: Brain, color: "bg-blue-500", duration: "m1Duration" },
-  { key: "m2Title", icon: Magnet, color: "bg-red-500", duration: "m2Duration" },
-  { key: "m3Title", icon: Network, color: "bg-purple-500", duration: "m3Duration" },
-  { key: "m4Title", icon: Layers, color: "bg-green-500", duration: "m4Duration" },
-  { key: "m5Title", icon: Snowflake, color: "bg-orange-500", duration: "m5Duration" },
-  { key: "m6Title", icon: Trophy, color: "bg-yellow-500", duration: "m6Duration" },
+  { route: "/module/2", number: 2, key: "m2Title", icon: Magnet, color: "bg-red-500", duration: "m2Duration" },
+  { route: "/module/3", number: 3, key: "m3Title", icon: Network, color: "bg-purple-500", duration: "m3Duration" },
 ];
 
 export function Landing() {
@@ -27,7 +19,7 @@ export function Landing() {
   const lastRoute = useMemo(() => {
     try {
       const saved = localStorage.getItem("physicsml-last-route");
-      return saved && saved.startsWith("/module/") ? saved : null;
+      return saved === "/module/2" || saved === "/module/3" ? saved : null;
     } catch {
       return null;
     }
@@ -52,7 +44,7 @@ export function Landing() {
             {t("landingDesc")}
           </p>
           <button
-            onClick={() => navigate("/module/1")}
+            onClick={() => navigate("/module/2")}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
           >
             {t("startLearning")}
@@ -97,7 +89,7 @@ export function Landing() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                onClick={() => navigate(`/module/${i + 1}`)}
+                onClick={() => navigate(m.route)}
                 className="flex flex-col items-start gap-3 p-5 rounded-xl border border-border bg-card hover:shadow-md transition-shadow text-left"
               >
                 <div className={`w-10 h-10 rounded-lg ${m.color} flex items-center justify-center`}>
@@ -105,7 +97,7 @@ export function Landing() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground mb-1">
-                    {t("module")} {i + 1} · {t(m.duration)}
+                    {t("module")} {m.number} · {t(m.duration)}
                   </p>
                   <p className="text-sm">{t(m.key)}</p>
                 </div>
